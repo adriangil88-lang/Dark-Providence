@@ -1,0 +1,21 @@
+# Cthulhu: Dark Providence digital — notas de progreso
+- Mod: Steam Workshop 3751045189 (PapaVlad), descargado vía API ISteamRemoteStorage -> cdn.steamusercontent.com. mod.bin = BSON (TTS), decodificado a mod.json con pymongo(bson). Texturas en tex/<hash>.img (267).
+- NO hay expansión oficial; solo base (+solo mode incluido). Reglamento disponible: WIP CMON 23 págs (rb_wip.pdf, rb_flow.txt). Player aid (carta Reminders) usa "Allegiance" = Alignment del WIP.
+- Iconos: oro(lingote)=comprar influencia y viajar; cubo gris=influencia; puño azul=poder; triángulos rojos=Investigación +/-; verdes=Ritual +/-.
+- Hecho: data/board.json (mapa, rutas, control/gate, pistas). Pendiente: transcribir cartas (152 caras únicas), motor, IA, 3D.
+- Preferencias usuario: un agente a la vez, no publicar artefactos hasta que lo diga, no push a GitHub, popups para acciones automáticas, libertad de elección del jugador, IA por autoaprendizaje (3 niveles), vista 3D.
+
+- cards.json: mythos(24), cities(13 icons, needs recheck of icon meanings), behavior(8), elder(6) saved. Pending: Cultist1/2 card text, allegiance cards, primary+start data into cards.json, then engine.
+- cards.json now has allegiance, solo_cultists, start decks. Pending: primary deck into cards.json (from summary list), then engine.
+- cards.json COMPLETE data pass (primary 52, mythos 24, cities 13, behavior 8, elder 6, cultists, allegiance, start decks). NEXT: engine (engine.js) from rb.txt rules, then AI self-play, then 3D UI.
+- [engine] src/e1..e8 -> build.py -> dist/engine.js (generator-based Game, prompts via g.pending/g.respond(idx)). test/random.js (random play: all player counts + solo finish w/o errors), test/invariants.js (cubes=19/player, frames, locks=12, no dup cards: 0 failures in 60 seeds x 5 modes).
+- Decisions/ambiguities taken (document in UI "Notas de reglas"): Agents add POWER in their city (icon verified); lock/other flow; Dagon moves all cubes; Roadster moves 1 agent; Hart Island needs city w/o cubes on space AND card; Cultist VP-end via reveal disabled (rules.cultistVpEnd); Lilian free move only inside Travel action; solo cultist supply 7 cubes; Elder treats ritual icons as Ritual+ and invest icons as Invest-; Buy relaxed odd-1 rule; sanity bag 12 insanity(green spiral)+6 sane; Mi-Go blanks other rec agents power/influence.
+- NEXT: ai.js (linear softmax policy, REINFORCE self-play, 3 levels), train, then UI (Three.js) with mod images. No publish/push until user says.
+- [UI v0] web/ (index.html, app.js, engine.js, ai.js, levels.json, assets.json, img/): Three.js r149 local; tablero y pista con texturas del mod, cartas primarias/Mythos, cubos, Agentes, Cthulhu, marcadores de pistas, popup de decisión (multi-selección, miniaturas), mano, registro, ajustes (jugadores/dificultad/semilla). Probado con Playwright (mkassets.py genera img/). Servidor: python3 -m http.server 8123 en web/.
+- [UI v0.1] mapa: opción "Elegir tocando el mapa" + popup apilamiento (Elegir/✕).
+- TODO UI: popup de apilamiento (Elegir/✕) al tocar casillas, tablas antes de resolver, popups OK antes de acciones automáticas de IA, cartas jugadas/descartes/mazos, panel PV/cordura, undo, PWA/offline, zip máxima calidad (dashboards 2551x2062, texturas originales), tokens del mod, solitario (Elder One) visual, iPhone layout. weights/main2.json en entrenamiento -> regenerar levels.json (hard=main2, medium=main_1500, easy=main_200). NO publicar ni push.
+- [PWA] sw.js+manifest.json; levels.json: easy=main_200 t2.5, medium=main_1500 t0.9, hard=main2 t0.25 (eval 3j: hard .81, medium .19, easy 0; solo hard 1.0/medium .9/easy .58).
+- [audit] test/audit.js: 200 partidas IA (1-5 j) sin errores, sin bloqueos, PV/pistas/locura en rango. UI: toasts de acciones IA, contadores mazo/descarte. Pendiente: tablas/OK antes de resolver, oráculo frase a frase (solo cuando el usuario lo decida).
+- [tabla] info con tabla (bolsa/probabilidad) antes de cada prueba de cordura; tests OK.
+- [tabla] info con tabla antes de reclamar (cubos+Agentes por jugador).
+- [tabla] sellar/proteger/asesinar muestran tabla Poder vs valor antes de resolver (79 casos en 40 partidas con humano, 0 errores).

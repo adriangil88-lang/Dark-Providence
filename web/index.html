@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><title>Cthulhu: Dark Providence</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#0b0d0c;color:#e8e2cf;font:14px/1.35 system-ui,sans-serif;overflow:hidden;touch-action:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block}
+.bar{position:fixed;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 4px) 8px 4px;background:#000a;display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:12px;z-index:5}
+.bar b{color:#c9a85c}
+button{background:#2a3a33;color:#f1ead2;border:1px solid #6f8f7e;border-radius:8px;padding:9px 12px;font:inherit;min-height:40px}
+button:active{background:#4a6a5a}
+#hand{position:fixed;left:0;right:0;bottom:0;padding:4px 6px calc(env(safe-area-inset-bottom) + 4px);background:#000b;display:flex;gap:6px;overflow-x:auto;z-index:5;touch-action:pan-x}
+#hand img{height:120px;border-radius:6px;flex:0 0 auto}
+#modal{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;z-index:20;padding:8px}
+#box{background:#17201c;border:1px solid #8aa;border-radius:12px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:12px;touch-action:pan-y}
+#box h3{margin:0 0 8px;font-size:15px}
+.opt{display:flex;gap:8px;align-items:center;width:100%;margin:5px 0;text-align:left}
+.opt img{height:70px;border-radius:4px}
+table{border-collapse:collapse;margin:6px 0;font-size:12px}td,th{border:1px solid #567;padding:3px 7px}
+#log{position:fixed;right:6px;top:44px;width:min(340px,70vw);max-height:40vh;overflow:auto;background:#000c;border-radius:8px;padding:6px;font-size:11px;display:none;z-index:6}
+#setup{position:fixed;inset:0;background:#0b0d0c;z-index:30;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:12px;align-items:center}
+#setup select,#setup input{font:inherit;padding:8px;background:#1b2622;color:#fff;border:1px solid #567;border-radius:6px}
+.x{float:right}.sbox{background:#17201c;border:1px solid #8aa;border-radius:12px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:12px}
+.big{position:fixed;inset:0;background:#000d;z-index:25;display:none;align-items:center;justify-content:center}
+.big img{max-width:92vw;max-height:88vh;border-radius:10px}
+</style></head><body>
+<canvas id="cv"></canvas>
+<div class="bar" id="bar"></div>
+<div id="log"></div>
+<div id="hand"></div>
+<div id="modal"><div id="box"></div></div>
+<div id="mapbar" style="position:fixed;left:0;right:0;top:64px;background:#143a28ee;padding:8px;z-index:8;display:none;text-align:center"></div>
+<div id="stack" style="position:fixed;inset:0;background:#0009;z-index:22;display:none;align-items:center;justify-content:center;padding:8px"></div>
+<div class="big" id="big"></div>
+<div id="setup">
+<h1 style="margin:8px 0">Cthulhu: Dark Providence</h1>
+<label>Jugadores <select id="sN"><option value="1">1 (solitario: Elder One)</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></label>
+<label>Dificultad de la IA <select id="sD"><option value="easy">Fácil</option><option value="medium" selected>Medio</option><option value="hard">Difícil</option></select></label>
+<label>Semilla <input id="sS" type="number" value="1" style="width:100px"></label>
+<label><input type="checkbox" id="sR"> Ciudad inicial al azar</label>
+<button id="go" style="font-size:18px;padding:12px 28px">Empezar partida</button>
+<p style="max-width:560px;font-size:12px;opacity:.75">Tú juegas con el primer asiento; el resto lo lleva la IA con autoaprendizaje (las decisiones opcionales salen de una política aprendida jugando contra sí misma). Toca una ciudad para ver sus cartas y cubos.</p>
+<details style="max-width:560px;font-size:12px;opacity:.8"><summary>Notas de reglas (interpretaciones)</summary><ul>
+<li>Dagon mueve todos los cubos; Roadster mueve 1 Agente.</li><li>Hart Island necesita Espacio de Ciudad y carta sin cubos.</li><li>El movimiento gratis de Lilian solo ocurre dentro de la acción Viajar.</li><li>Solitario: 7 cubos de suministro del Cultista.</li><li>Comprar Influencia: regla de impar −1 relajada.</li><li>Puerta Otro Mundo: sin prueba de cordura.</li><li>Revelar Lealtad se ofrece solo si tiene éxito.</li></ul></details>
+</div>
+<script src="three.min.js"></script>
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})</script></body></html>

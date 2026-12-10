@@ -1,0 +1,376 @@
+{
+"cards": {
+"start": {
+"120": "img/c/sta_120.jpg",
+"74": "img/c/sta_74.jpg",
+"112": "img/c/sta_112.jpg",
+"151": "img/c/sta_151.jpg",
+"125": "img/c/sta_125.jpg",
+"37": "img/c/sta_37.jpg",
+"129": "img/c/sta_129.jpg",
+"34": "img/c/sta_34.jpg",
+"67": "img/c/sta_67.jpg",
+"136": "img/c/sta_136.jpg",
+"77": "img/c/sta_77.jpg",
+"42": "img/c/sta_42.jpg",
+"6": "img/c/sta_6.jpg",
+"53": "img/c/sta_53.jpg",
+"106": "img/c/sta_106.jpg",
+"96": "img/c/sta_96.jpg",
+"12": "img/c/sta_12.jpg",
+"80": "img/c/sta_80.jpg",
+"21": "img/c/sta_21.jpg",
+"40": "img/c/sta_40.jpg",
+"87": "img/c/sta_87.jpg",
+"94": "img/c/sta_94.jpg",
+"128": "img/c/sta_128.jpg",
+"26": "img/c/sta_26.jpg",
+"44": "img/c/sta_44.jpg",
+"99": "img/c/sta_99.jpg",
+"78": "img/c/sta_78.jpg",
+"82": "img/c/sta_82.jpg",
+"61": "img/c/sta_61.jpg",
+"84": "img/c/sta_84.jpg",
+"149": "img/c/sta_149.jpg",
+"119": "img/c/sta_119.jpg",
+"144": "img/c/sta_144.jpg",
+"17": "img/c/sta_17.jpg",
+"56": "img/c/sta_56.jpg",
+"60": "img/c/sta_60.jpg",
+"4": "img/c/sta_4.jpg",
+"25": "img/c/sta_25.jpg",
+"49": "img/c/sta_49.jpg",
+"22": "img/c/sta_22.jpg",
+"70": "img/c/sta_70.jpg",
+"135": "img/c/sta_135.jpg",
+"143": "img/c/sta_143.jpg",
+"58": "img/c/sta_58.jpg"
+},
+"city": {
+"64": "img/c/cit_64.jpg",
+"52": "img/c/cit_52.jpg",
+"138": "img/c/cit_138.jpg",
+"24": "img/c/cit_24.jpg",
+"16": "img/c/cit_16.jpg",
+"27": "img/c/cit_27.jpg",
+"57": "img/c/cit_57.jpg",
+"54": "img/c/cit_54.jpg",
+"110": "img/c/cit_110.jpg",
+"146": "img/c/cit_146.jpg",
+"38": "img/c/cit_38.jpg",
+"117": "img/c/cit_117.jpg",
+"103": "img/c/cit_103.jpg"
+},
+"primary": {
+"98": "img/c/pri_98.jpg",
+"5": "img/c/pri_5.jpg",
+"126": "img/c/pri_126.jpg",
+"124": "img/c/pri_124.jpg",
+"2": "img/c/pri_2.jpg",
+"102": "img/c/pri_102.jpg",
+"18": "img/c/pri_18.jpg",
+"39": "img/c/pri_39.jpg",
+"145": "img/c/pri_145.jpg",
+"71": "img/c/pri_71.jpg",
+"72": "img/c/pri_72.jpg",
+"97": "img/c/pri_97.jpg",
+"108": "img/c/pri_108.jpg",
+"109": "img/c/pri_109.jpg",
+"142": "img/c/pri_142.jpg",
+"127": "img/c/pri_127.jpg",
+"47": "img/c/pri_47.jpg",
+"115": "img/c/pri_115.jpg",
+"113": "img/c/pri_113.jpg",
+"62": "img/c/pri_62.jpg",
+"114": "img/c/pri_114.jpg",
+"139": "img/c/pri_139.jpg",
+"133": "img/c/pri_133.jpg",
+"141": "img/c/pri_141.jpg",
+"55": "img/c/pri_55.jpg",
+"85": "img/c/pri_85.jpg",
+"9": "img/c/pri_9.jpg",
+"73": "img/c/pri_73.jpg",
+"93": "img/c/pri_93.jpg",
+"95": "img/c/pri_95.jpg",
+"36": "img/c/pri_36.jpg",
+"88": "img/c/pri_88.jpg",
+"31": "img/c/pri_31.jpg",
+"147": "img/c/pri_147.jpg",
+"92": "img/c/pri_92.jpg",
+"1": "img/c/pri_1.jpg",
+"76": "img/c/pri_76.jpg",
+"7": "img/c/pri_7.jpg",
+"105": "img/c/pri_105.jpg",
+"8": "img/c/pri_8.jpg",
+"46": "img/c/pri_46.jpg",
+"50": "img/c/pri_50.jpg",
+"79": "img/c/pri_79.jpg",
+"19": "img/c/pri_19.jpg",
+"86": "img/c/pri_86.jpg",
+"3": "img/c/pri_3.jpg",
+"33": "img/c/pri_33.jpg",
+"29": "img/c/pri_29.jpg",
+"69": "img/c/pri_69.jpg",
+"111": "img/c/pri_111.jpg",
+"48": "img/c/pri_48.jpg",
+"45": "img/c/pri_45.jpg"
+},
+"aid": {
+"28": "img/c/aid_28.jpg"
+},
+"behavior": {
+"75": "img/c/beh_75.jpg",
+"35": "img/c/beh_35.jpg",
+"68": "img/c/beh_68.jpg",
+"116": "img/c/beh_116.jpg",
+"137": "img/c/beh_137.jpg",
+"118": "img/c/beh_118.jpg",
+"148": "img/c/beh_148.jpg",
+"132": "img/c/beh_132.jpg"
+},
+"elder": {
+"41": "img/c/eld_41.jpg",
+"43": "img/c/eld_43.jpg",
+"89": "img/c/eld_89.jpg",
+"81": "img/c/eld_81.jpg",
+"100": "img/c/eld_100.jpg",
+"83": "img/c/eld_83.jpg"
+},
+"mythos": {
+"90": "img/c/myt_90.jpg",
+"65": "img/c/myt_65.jpg",
+"14": "img/c/myt_14.jpg",
+"10": "img/c/myt_10.jpg",
+"150": "img/c/myt_150.jpg",
+"59": "img/c/myt_59.jpg",
+"104": "img/c/myt_104.jpg",
+"130": "img/c/myt_130.jpg",
+"121": "img/c/myt_121.jpg",
+"15": "img/c/myt_15.jpg",
+"0": "img/c/myt_0.jpg",
+"134": "img/c/myt_134.jpg",
+"51": "img/c/myt_51.jpg",
+"20": "img/c/myt_20.jpg",
+"140": "img/c/myt_140.jpg",
+"11": "img/c/myt_11.jpg",
+"131": "img/c/myt_131.jpg",
+"123": "img/c/myt_123.jpg",
+"23": "img/c/myt_23.jpg",
+"32": "img/c/myt_32.jpg",
+"122": "img/c/myt_122.jpg",
+"91": "img/c/myt_91.jpg",
+"13": "img/c/myt_13.jpg",
+"101": "img/c/myt_101.jpg"
+},
+"allegiance": {
+"30": "img/c/all_30.jpg",
+"66": "img/c/all_66.jpg",
+"107": "img/c/all_107.jpg",
+"63": "img/c/all_63.jpg"
+}
+},
+"backs": {
+"start": "img/c/back_sta.jpg",
+"city": "img/c/back_cit.jpg",
+"primary": "img/c/back_pri.jpg",
+"aid": "img/c/back_aid.jpg",
+"behavior": "img/c/back_beh.jpg",
+"elder": "img/c/back_eld.jpg",
+"mythos": "img/c/back_myt.jpg",
+"allegiance": "img/c/back_all.jpg"
+},
+"cult": {
+"cultist1": {
+"u": "img/c/cultist1_u.jpg",
+"r": "img/c/cultist1_r.jpg"
+},
+"cultist2": {
+"u": "img/c/cultist2_u.jpg",
+"r": "img/c/cultist2_r.jpg"
+}
+},
+"tokens": [
+{
+"f": "img/t/0_f.png",
+"b": "img/t/0_b.png"
+},
+{
+"f": "img/t/1_f.png",
+"b": "img/t/1_b.png"
+},
+{
+"f": "img/t/2_f.png",
+"b": "img/t/2_b.png"
+},
+{
+"f": "img/t/3_f.png",
+"b": "img/t/3_b.png"
+},
+{
+"f": "img/t/4_f.png",
+"b": "img/t/4_b.png"
+},
+{
+"f": "img/t/5_f.png",
+"b": "img/t/5_b.png"
+},
+{
+"f": "img/t/6_f.png",
+"b": "img/t/6_b.png"
+},
+{
+"f": "img/t/7_f.png",
+"b": "img/t/7_b.png"
+},
+{
+"f": "img/t/8_f.png",
+"b": "img/t/8_b.png"
+},
+{
+"f": "img/t/9_f.png",
+"b": "img/t/9_b.png"
+},
+{
+"f": "img/t/10_f.png",
+"b": "img/t/10_b.png"
+},
+{
+"f": "img/t/11_f.png",
+"b": "img/t/11_b.png"
+},
+{
+"f": "img/t/12_f.png",
+"b": "img/t/12_b.png"
+},
+{
+"f": "img/t/13_f.png",
+"b": "img/t/13_b.png"
+},
+{
+"f": "img/t/14_f.png",
+"b": "img/t/14_b.png"
+},
+{
+"f": "img/t/15_f.png",
+"b": "img/t/15_b.png"
+},
+{
+"f": "img/t/16_f.png",
+"b": "img/t/16_b.png"
+},
+{
+"f": "img/t/17_f.png",
+"b": "img/t/17_b.png"
+},
+{
+"f": "img/t/18_f.png",
+"b": "img/t/18_b.png"
+},
+{
+"f": "img/t/19_f.png",
+"b": "img/t/19_b.png"
+},
+{
+"f": "img/t/20_f.png",
+"b": "img/t/20_b.png"
+},
+{
+"f": "img/t/21_f.png",
+"b": "img/t/21_b.png"
+},
+{
+"f": "img/t/22_f.png",
+"b": "img/t/22_b.png"
+},
+{
+"f": "img/t/23_f.png",
+"b": "img/t/23_b.png"
+},
+{
+"f": "img/t/24_f.png",
+"b": "img/t/24_b.png"
+},
+{
+"f": "img/t/25_f.png",
+"b": "img/t/25_b.png"
+},
+{
+"f": "img/t/26_f.png",
+"b": "img/t/26_b.png"
+},
+{
+"f": "img/t/27_f.png",
+"b": "img/t/27_b.png"
+},
+{
+"f": "img/t/28_f.png",
+"b": "img/t/28_b.png"
+},
+{
+"f": "img/t/29_f.png",
+"b": "img/t/29_b.png"
+},
+{
+"f": "img/t/30_f.png",
+"b": "img/t/30_b.png"
+},
+{
+"f": "img/t/31_f.png",
+"b": "img/t/31_b.png"
+},
+{
+"f": "img/t/32_f.png",
+"b": "img/t/32_b.png"
+}
+],
+"dash": [
+[
+"tex/A147C0A2AEDF904C88C415FE694AA10308158A3B.img",
+[
+82.16646634615384,
+83.12349759615384,
+82.09254807692308
+]
+],
+[
+"tex/4C9FC11626CD21EA3A336AE22B211C6C2243C375.img",
+[
+67.30739182692308,
+80.94381009615384,
+73.8524639423077
+]
+],
+[
+"tex/1383543E8EFC29D733B1AEFBBEA369F4ADF80878.img",
+[
+64.70492788461539,
+68.08052884615384,
+68.29236778846153
+]
+],
+[
+"tex/78AF9F21E7FCA4A75A1D637E9277B4F924B32D2D.img",
+[
+64.66826923076923,
+60.82301682692308,
+65.8623798076923
+]
+],
+[
+"tex/5A686B00C1DA78644829D7204F8F38381795CBDE.img",
+[
+74.15955528846153,
+61.53635817307692,
+58.33743990384615
+]
+],
+[
+"tex/94E27E2F1D2A0FB689CE91BEEFA10E0D6B98818E.img",
+[
+74.56610576923077,
+72.81790865384616,
+59.40715144230769
+]
+]
+]
+}
