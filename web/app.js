@@ -4,7 +4,10 @@
   const $ = id => document.getElementById(id);
   const PCOL = { red: 0xd33, blue: 0x38e, green: 0x3b4, yellow: 0xeb3, purple: 0xa5d };
   const PCSS = { red: '#e44', blue: '#49f', green: '#4c5', yellow: '#fc4', purple: '#b6e' };
-  let A = null, LV = null, g = null, human = 0, pol = null, rng = Math.random;
+  let A = null, LV = null, g = null, human = 0, pol = null, rng = Math.random, REC = [], GOPTS = null, replaying = false;
+  const FAST = /[?&]fast/.test(location.search);
+  const MAINTOK = { Monday: 32, Tuesday: 28, Wednesday: 30, Thursday: 29, Friday: 31 };
+  const respond = r => { if (!replaying) REC.push(r); g.respond(r); };
   const BW = 29.1, BH = 29.0, BPX = 1100;
   fetch('assets.json').then(r => r.json()).then(j => A = j);
   fetch('levels.json').then(r => r.json()).then(j => LV = j);
@@ -52,9 +55,14 @@
       if (st.gate.st !== null) { const gm = box(0x7a3fb0, 0.9, 0.2, 0.9); const c = D.board.cities[i]; const q = pix(XS[c.col] + 207, YS[c.row] + 303); gm.position.set(q[0], 0.2, q[1]); dyn.add(gm); }
       if (st.ctl !== null && st.ctl !== undefined) { const c = D.board.cities[i]; const q = pix(XS[c.col] + 2, YS[c.row] + 222); const cm = box(PCOL[s.players[st.ctl].color], 1.2, 0.25, 1.2); cm.position.set(q[0], 0.25, q[1]); dyn.add(cm); }
     }
-    // Agentes
+    // Agentes: fichas del mod (cara normal / Revenant), en pie sobre una base del color del jugador
     const cnt = {};
-    for (const p of s.players) for (const a of p.agents) { if (a.city < 0) continue; const [sx, sz] = cityPos(a.city, 'space'); const n = cnt[a.city] = (cnt[a.city] || 0) + 1; const col = PCOL[p.color]; const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, a.t === 'main' ? 1.8 : 1.3, 14), new THREE.MeshLambertMaterial({ color: col })); cyl.position.set(sx - 1.8 + (n - 1) * 0.9, 0.9, sz + 0.9); dyn.add(cyl); if (a.t === 'main') { const hd = new THREE.Mesh(new THREE.SphereGeometry(0.4, 12, 8), new THREE.MeshLambertMaterial({ color: 0xffffff })); hd.position.set(cyl.position.x, 2, cyl.position.z); dyn.add(hd); } }
+    for (const p of s.players) for (const a of p.agents) { if (a.city < 0) continue; const [sx, sz] = cityPos(a.city, 'space'); const n = cnt[a.city] = (cnt[a.city] || 0) + 1;
+      const ti = a.t === 'main' ? MAINTOK[p.wd] : a.t === 'migo' ? 3 : (D.agentTokens[a.g] || {}).token; const tk = A.tokens[ti];
+      const grp = new THREE.Group(); const w = 1.5, h = 2.1;
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.75, 0.12, 20), new THREE.MeshLambertMaterial({ color: PCOL[p.color] })); grp.add(base);
+      if (tk) { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex(a.rev ? tk.b : tk.f), transparent: true, side: THREE.DoubleSide })); m.rotation.x = -1.0; m.position.set(0, 0.9, -0.5); m.scale.set(1.4, 1.4, 1); grp.add(m); }
+      grp.position.set(sx - 1.9 + (n - 1) * 1.3, 0.1, sz + 1.3); dyn.add(grp); }
     // Cthulhu
     if (s.cthulhu >= 0) { const [sx, sz] = cityPos(s.cthulhu, 'space'); const c = new THREE.Mesh(new THREE.ConeGeometry(0.8, 2.6, 8), new THREE.MeshLambertMaterial({ color: 0x1b6b3a })); c.position.set(sx + 1.5, 1.4, sz - 0.5); dyn.add(c); }
     // Mythos
@@ -90,7 +98,7 @@
     const h = ray.intersectObjects(hits, false); if (!h.length) return;
     const u = h[0].object.userData; if (mapPick(u)) return; if (u.city !== undefined) showCity(u.city); else if (u.myth !== undefined) showCard(g.s.row[u.myth].card);
   }
-  function loop() { renderer.render(scene, cam); requestAnimationFrame(loop); } resize(); loop();
+  function loop() { dyn.children.forEach(o => { if (o.userData.tilt) o.rotation.y = Math.atan2(cam.position.x - o.position.x, cam.position.z - o.position.z); }); renderer.render(scene, cam); requestAnimationFrame(loop); } resize(); loop();
 
   /* ---------- UI ---------- */
   function cardImg(c) { const p = A.cards[c.k] && A.cards[c.k][c.g]; return p || A.backs[c.k] || ''; }
@@ -112,7 +120,23 @@
     $('hand').querySelectorAll('img').forEach(im => im.onclick = () => { const c = me.hand.find(x => x.u == im.dataset.u); showCard(c); });
     $('log').innerHTML = s.log.slice(-60).map(t => '<div>' + t + '</div>').join('');
   }
-  window.DPUI = { log() { const l = $('log'); l.style.display = l.style.display === 'block' ? 'none' : 'block'; l.scrollTop = 1e9; } };
+  let rpTimer = null, rpSpeed = 1, rpPaused = false, rec = null;
+  function replay(speed, record) {
+    $('modal').style.display = 'none'; replaying = true; rpSpeed = speed || 1; rpPaused = false; g = new E.Game(GOPTS); let i = 0, chunks = [];
+    const ctl = $('mapbar'); ctl.style.display = 'block';
+    const setCtl = () => { ctl.innerHTML = 'Repetición ' + i + '/' + REC.length + ' <button id="rp1">' + (rpPaused ? '▶' : '⏸') + '</button> <button id="rp2">×' + rpSpeed + '</button> <button id="rp3">Salir</button>'; $('rp1').onclick = () => { rpPaused = !rpPaused; setCtl(); }; $('rp2').onclick = () => { rpSpeed = rpSpeed >= 8 ? 1 : rpSpeed * 2; setCtl(); }; $('rp3').onclick = stop; };
+    function stop() { clearTimeout(rpTimer); replaying = false; ctl.style.display = 'none'; if (rec && rec.state !== 'inactive') rec.stop(); end(); }
+    if (record && window.MediaRecorder) { try { const st = cv.captureStream(30); rec = new MediaRecorder(st, { mimeType: 'video/webm' }); rec.ondataavailable = e => chunks.push(e.data); rec.onstop = () => { const url = URL.createObjectURL(new Blob(chunks, { type: 'video/webm' })); const b = $('box'); b.innerHTML += '<p><a style="color:#9fd" download="dark-providence-repeticion.webm" href="' + url + '">Descargar vídeo de la repetición (WebM)</a></p>'; }; rec.start(); } catch (e) { rec = null; } }
+    const step = () => {
+      if (rpPaused) { rpTimer = setTimeout(step, 200); return; }
+      bar(); rebuild(); setCtl();
+      if (!g.pending || i >= REC.length) { stop(); return; }
+      const pr = g.pending; let wait = 30; if (pr.k === 'menu') { const o = pr.opts[REC[i]]; if (o) toast(g.pname(g.P[pr.p]) + ': ' + o.label); wait = FAST ? 5 : 900 / rpSpeed; }
+      g.respond(REC[i++]); rpTimer = setTimeout(step, wait);
+    };
+    step();
+  }
+  window.DPUI = { replay, log() { const l = $('log'); l.style.display = l.style.display === 'block' ? 'none' : 'block'; l.scrollTop = 1e9; } };
 
   function findCard(pr, u) { const pl = g.P[pr.p] || g.P[0]; return pl.hand.concat(pl.played || [], pl.discard || []).find(c => c.u === u); }
   function optCards(pr, o) { const out = []; if (o.cards) for (const u of o.cards) { const c = findCard(pr, u); if (c) out.push(c); } else if (o.v && o.v.card && o.v.card.g !== undefined) out.push(o.v.card); else if (o.v && o.v.g !== undefined && o.v.k) out.push(o.v); return out; }
@@ -129,8 +153,8 @@
     box.querySelectorAll('.opt').forEach(b => b.onclick = () => { const i = +b.dataset.i; if (!pr.multi) return done(i); if (sel.has(i)) { sel.delete(i); b.style.background = ''; } else if (sel.size < (pr.max || 99)) { sel.add(i); b.style.background = '#47624f'; } });
     if (pr.multi) $('conf').onclick = () => { if (sel.size < (pr.min || 0)) return; done([...sel].sort((a, b) => a - b)); };
   }
-  function done(r) { $('modal').style.display = 'none'; g.respond(r); pump(); }
-  function toast(t) { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:110px;background:#000c;border:1px solid #8aa;border-radius:8px;padding:6px 12px;z-index:9;font-size:13px;pointer-events:none'; document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
+  function done(r) { $('modal').style.display = 'none'; respond(r); pump(); }
+  function toast(t) { if (FAST) return; const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:110px;background:#000c;border:1px solid #8aa;border-radius:8px;padding:6px 12px;z-index:9;font-size:13px;pointer-events:none'; document.body.appendChild(d); setTimeout(() => d.remove(), 1600); }
   let busy = false;
   function pump() {
     if (busy) return; busy = true;
@@ -139,24 +163,24 @@
       if (!g.pending) { busy = false; end(); return; }
       const pr = g.pending, mine = pr.p === human;
       if (mine) { busy = false; ask(pr); return; }
-      if (pr.k === 'info') { g.respond(0); return setTimeout(tick, 0); }
+      if (pr.k === 'info') { respond(0); return setTimeout(tick, 0); }
       let n = 0; // IA: varias decisiones por fotograma
       const out = pol.decide(g, pr, rng);
       if (pr.k === 'menu') { /* anti-bucle */ const sig = g.s.turn + ':' + g.s.round + ':' + g.s.tm.actions + ':' + g.s.tm.acted + ':' + g.cur().hand.length; if (sig === pump.sig) pump.np++; else { pump.np = 0; pump.sig = sig; } if (pump.np > 25) { out.resp = pr.opts.findIndex(o => o.v.t === 'pass'); pump.np = 0; } }
-      if (pr.k === 'menu' && pr.opts[out.resp]) toast(g.pname(g.P[pr.p]) + ': ' + pr.opts[out.resp].label); g.respond(out.resp); setTimeout(tick, pr.k === 'menu' ? 900 : 60);
+      if (pr.k === 'menu' && pr.opts[out.resp]) toast(g.pname(g.P[pr.p]) + ': ' + pr.opts[out.resp].label); respond(out.resp); setTimeout(tick, FAST ? 0 : pr.k === 'menu' ? 900 : 60);
     };
     tick();
   }
   function end() {
     const r = g.s.result; let h = '<h3>Fin de la partida</h3>';
     if (r) { h += '<table><tr><th>Jugador</th><th>Lealtad</th><th>Total</th></tr>' + r.players.map(p => '<tr><td>' + g.pname(g.s.players[p.id]) + '</td><td>' + g.s.players[p.id].alleg + '</td><td>' + p.total + '</td></tr>').join('') + '</table>'; h += '<p>' + (r.winners.length ? 'Ganador: ' + r.winners.map(w => g.pname(g.s.players[w])).join(', ') : 'Sin ganador (victoria del Elder One)') + '</p>'; }
-    h += '<button onclick="location.reload()">Nueva partida</button>'; $('box').innerHTML = h; $('modal').style.display = 'flex';
+    h += '<button onclick="DPUI.replay(1)">Ver repetición</button> <button onclick="DPUI.replay(1,true)">Repetición + grabar vídeo</button> <button onclick="location.reload()">Nueva partida</button>'; $('box').innerHTML = h; $('modal').style.display = 'flex';
   }
   $('go').onclick = () => {
     if (!A || !LV) { alert('Cargando recursos…'); return; }
     const n = +$('sN').value, lvl = LV[$('sD').value];
     pol = new DPAI.Policy(lvl.w, lvl.temp);
-    g = new E.Game({ n, solo: n === 1, seed: +$('sS').value || 1, humans: [0], randomStart: $('sR').checked });
+    GOPTS = { n, solo: n === 1, seed: +$('sS').value || 1, humans: [0], randomStart: $('sR').checked }; REC = []; g = new E.Game(GOPTS);
     $('setup').style.display = 'none'; pump.np = 0; pump();
   };
 })();
